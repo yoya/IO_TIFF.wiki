@@ -67,7 +67,7 @@ IO_Exif の `IO_Exif_IFD` / `IO_Exif_Tag` / `IO_Exif_Bit` とほぼ同じコー�
 
 ## parse の流れ
 
-1. 入力の種類を見分けて TIFF 部分を取り出し、バイトオーダー (`MM` / `II`) とバージョン 0x2A を確かめる (違えば例外)。
+1. 入力の種類を見分けて TIFF 部分を取り出し、バイトオーダー (`MM` / `II`) とバージョン (0x2A か JPEG XR の 0x01BC) を確かめる (違えば例外)。
 2. TIFF ヘッダが指す IFD を `0th` として読む。各エントリの値が 4 バイト以内ならエントリの中から、超えれば `offset` の位置から読む。
 3. IFD の中に 0x8769 / 0x8825 / 0xA005 があればその先の IFD を、SubIFDs (型が LONG か IFD) があればその先の IFD と、その後に連なる IFD を読む。
 4. 次の IFD があれば `1th`, `2th`, ... として読む。次の位置が 0、データの外、連鎖の中の IFD のどれかになったら止める。
@@ -111,7 +111,6 @@ ASCII と UNDEFINED はバイト列をそのまま出し (NUL や制御文字も
 
 # 既知の制限
 
-- バージョンが 0x2A 以外 (JPEG XR の 0x01BC など) の TIFF は読めない (例外)。
 - IFD 型のタグが指す IFD は (SubIFDs 以外は) 読まない。
 - 型は TIFF 6.0 の 1〜12 と IFD (13)。それ以外の型があると例外になり、全体を読めない。
 - タグ名の表は TIFF・Exif・GPS で 1 つなので、Interoperability の IFD のタグ (0x0001, 0x0002) には GPS の名前 (`GPSLatitudeRef` など) が付く。

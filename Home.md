@@ -1,7 +1,7 @@
 # 紹介
 
 IO_TIFF は、TIFF の構造 (IFD とタグ) を解釈・ダンプ・書き出しする PHP ライブラリです。
-TIFF と、TIFF を中に持つ Exif (`Exif\0\0` + TIFF)・JPEG (APP1 の Exif)・DNG を読めます。
+TIFF と、TIFF を中に持つ Exif (`Exif\0\0` + TIFF)・JPEG (APP1 の Exif)・DNG を読めます。JPEG XR (バージョン 0x01BC の TIFF 構造) も読めます。
 バイナリの読み書きに [IO_Bit](https://github.com/yoya/IO_Bit) を使っています。
 
 [IO_Exif](https://github.com/yoya/IO_Exif) と同じ作りで、複数ページ、SubIFDs、TIFF・JPEG の入力、ダンプの省略と 16 進ダンプ、画像データの書き出しが加わっています。
@@ -28,7 +28,7 @@ Composer を使わない場合は、IO_TIFF と IO_Bit のディレクトリを 
 
 ## できること
 
-- TIFF・Exif・JPEG・DNG を読み、IFD とタグを取り出す
+- TIFF・Exif・JPEG・DNG・JPEG XR を読み、IFD とタグを取り出す
   - IFD の連鎖 (0th, 1th, 2th, ... 複数ページ)
   - Exif・GPS・Interoperability の IFD (0x8769, 0x8825, 0xA005)
   - SubIFDs (0x014A) の IFD と、その後に連なる IFD

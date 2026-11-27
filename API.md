@@ -17,7 +17,7 @@
 |---|---|
 | `tiffData` | TIFF 部分のデータ (Exif・JPEG の入力では中から取り出したもの) |
 | `byteOrder` | 1: MM (ビッグエンディアン), 2: II (リトルエンディアン) |
-| `tiffVersion` | TIFF のバージョン (0x2A) |
+| `tiffVersion` | TIFF のバージョン (0x2A。JPEG XR は 0x01BC) |
 | `IFDs` | IFD 名 → `IO_TIFF_IFD` |
 | `IFDRemoveList` | `addIFDRemoveList()` で足した IFD 名 → `true` |
 
