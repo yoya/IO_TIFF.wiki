@@ -9,8 +9,8 @@
 | メソッド | 内容 |
 |---|---|
 | `parse($tiffData)` | TIFF・Exif・JPEG のデータを読む。種類が分からない、Exif の APP1 が無い、ヘッダが違うときは例外 |
-| `build()` | `IFDs` から TIFF を作って返す。書き出せないものがあると例外 ([[設計|Design]] の「既知の制限」) |
-| `dump($opts = array())` | 構造を表示する。`$opts` のキーは `name`, `omit`, `hexdump` ([[設計|Design]] の「ダンプ」) |
+| `build()` | `IFDs` から TIFF を作って返す。書き出せないものがあると例外 ([設計](https://github.com/yoya/IO_TIFF/wiki/Design) の「既知の制限」) |
+| `dump($opts = array())` | 構造を表示する。`$opts` のキーは `name`, `omit`, `hexdump` ([設計](https://github.com/yoya/IO_TIFF/wiki/Design) の「ダンプ」) |
 | `addIFDRemoveList($ifdName)` | `build()` で書き出さない IFD を足す (`'GPSInfo'`, `'1th'`, `'SubIFD1'` など) |
 
 | プロパティ | 内容 |
@@ -45,7 +45,7 @@
 | `type` | 型の番号 (1〜13) |
 | `count` | 個数 |
 | `offset` | 値の位置 (TIFF ヘッダから)、または IFD へのポインタ。無ければ `null` |
-| `data` | 値 ([[設計|Design]] の「IO_TIFF_Tag」) |
+| `data` | 値 ([設計](https://github.com/yoya/IO_TIFF/wiki/Design) の「IO_TIFF_Tag」) |
 
 | メソッド | 内容 |
 |---|---|
