@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270" font-family="sans-serif" font-size="12">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="780" height="270" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">TIFF ファイルの全体像 (test.tif, 160 バイト)</text>
+  <g stroke="#333">
+    <rect x="20"  y="90" width="80"  height="50" fill="#e8e8e8"/>
+    <rect x="100" y="90" width="380" height="50" fill="#cfe3ff"/>
+    <rect x="480" y="90" width="60"  height="50" fill="#d6f0d0"/>
+    <rect x="540" y="90" width="80"  height="50" fill="#d6f0d0"/>
+    <rect x="620" y="90" width="120" height="50" fill="#ffe2b8"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="60"  y="111">ヘッダ</text><text x="60" y="128">8 バイト</text>
+    <text x="290" y="111">IFD (0th)</text><text x="290" y="128">個数 2 + エントリ 12 × 10 + 次の IFD 4</text>
+    <text x="510" y="111">値</text><text x="510" y="128">8,8,8</text>
+    <text x="580" y="111">値</text><text x="580" y="128">"IO_TIFF"</text>
+    <text x="680" y="111">画素</text><text x="680" y="128">2×2×3 バイト</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="20" y="156">0</text><text x="100" y="156">8</text><text x="480" y="156">134</text>
+    <text x="540" y="156">140</text><text x="620" y="156">148</text><text x="740" y="156">160</text>
+  </g>
+  <path d="M60,90 C60,60 100,60 102,88" fill="none" stroke="#2f7d2a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="20" y="54" fill="#2f7d2a">最初の IFD の位置 (8)</text>
+  <path d="M250,140 C250,200 505,200 508,142" fill="none" stroke="#c46a00" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M330,140 C330,215 578,215 580,142" fill="none" stroke="#c46a00" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M410,140 C410,230 678,230 680,142" fill="none" stroke="#7a3fb0" stroke-width="1.5" marker-end="url(#a)"/>
+  <g font-size="12">
+    <text x="20" y="196" fill="#c46a00">4 バイトに収まらない値は</text>
+    <text x="20" y="212" fill="#c46a00">IFD の外に置き、位置を持つ</text>
+    <text x="430" y="252" fill="#7a3fb0">StripOffsets (148) と StripByteCounts (12) が画素の場所を指す</text>
+  </g>
+  <text x="200" y="76" fill="#333">IFD はタグの表。どのデータも IFD から位置 (オフセット) で指す</text>
+</svg>

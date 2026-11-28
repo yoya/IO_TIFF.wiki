@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" font-family="sans-serif" font-size="12">
+  <rect width="780" height="300" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">ヘッダと IFD エントリのバイト配置</text>
+  <text x="20" y="54" fill="#222" font-weight="bold">ヘッダ (8 バイト)</text>
+  <g stroke="#333">
+    <rect x="20" y="62" width="120" height="44" fill="#e8e8e8"/>
+    <rect x="140" y="62" width="120" height="44" fill="#fff6cc"/>
+    <rect x="260" y="62" width="240" height="44" fill="#cfe3ff"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="80" y="82">バイト順</text><text x="80" y="98" font-family="monospace">49 49 (II)</text>
+    <text x="200" y="82">42</text><text x="200" y="98" font-family="monospace">2a 00</text>
+    <text x="380" y="82">最初の IFD の位置</text><text x="380" y="98" font-family="monospace">08 00 00 00</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle"><text x="20" y="120">0</text><text x="140" y="120">2</text><text x="260" y="120">4</text><text x="500" y="120">8</text></g>
+  <text x="20" y="152" fill="#222" font-weight="bold">IFD のエントリ (12 バイト)</text>
+  <g stroke="#333">
+    <rect x="20" y="160" width="120" height="44" fill="#d6f0d0"/>
+    <rect x="140" y="160" width="120" height="44" fill="#fff6cc"/>
+    <rect x="260" y="160" width="240" height="44" fill="#ffe2e2"/>
+    <rect x="500" y="160" width="240" height="44" fill="#cfe3ff"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="80" y="180">タグ番号</text><text x="80" y="196">2 バイト</text>
+    <text x="200" y="180">型</text><text x="200" y="196">2 バイト</text>
+    <text x="380" y="180">個数</text><text x="380" y="196">4 バイト</text>
+    <text x="620" y="180">値 (4 バイト以内) か値の位置</text><text x="620" y="196">4 バイト</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle"><text x="20" y="218">0</text><text x="140" y="218">2</text><text x="260" y="218">4</text><text x="500" y="218">8</text><text x="740" y="218">12</text></g>
+  <g font-size="12" fill="#333">
+    <text x="20" y="244" font-family="monospace">00 01 | 03 00 | 01 00 00 00 | 02 00 00 00   ImageWidth (0x0100), SHORT, 1 個, 値 2</text>
+    <text x="20" y="264" font-family="monospace">02 01 | 03 00 | 03 00 00 00 | 86 00 00 00   BitsPerSample, SHORT, 3 個, 位置 134</text>
+    <text x="20" y="288">SHORT 3 個は 6 バイトで 4 バイトに収まらないので、値は 134 バイト目にある。数は II なのでリトルエンディアン</text>
+  </g>
+</svg>

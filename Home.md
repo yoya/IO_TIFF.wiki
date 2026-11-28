@@ -44,6 +44,7 @@ Composer を使わない場合は、IO_TIFF と IO_Bit のディレクトリを 
 | [設計](https://github.com/yoya/IO_TIFF/wiki/Design) | クラスの構成、IFD の名前、タグの値の持ち方、parse / build の流れ、既知の制限 |
 | [利用方](https://github.com/yoya/IO_TIFF/wiki/Usage) | tiffdump.php、IFD の一覧・入力の種類・画像データを取り出す・書き換えて書き出すコード例 |
 | [機能](https://github.com/yoya/IO_TIFF/wiki/API) | クラスごとのプロパティとメソッドの一覧 |
+| [TIFF 形式](https://github.com/yoya/IO_TIFF/wiki/Format) | TIFF の構造の解説 (入門から実務まで、図付き) |
 
 # テスト
 

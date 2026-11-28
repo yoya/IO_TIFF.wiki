@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" font-family="sans-serif" font-size="12">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="760" height="290" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">IFD のつながり (Exif・DNG で使うもの)</text>
+  <g stroke="#333">
+    <rect x="20"  y="50" width="90" height="40" fill="#e8e8e8"/>
+    <rect x="160" y="50" width="120" height="40" fill="#cfe3ff"/>
+    <rect x="360" y="50" width="120" height="40" fill="#cfe3ff"/>
+    <rect x="560" y="50" width="120" height="40" fill="#cfe3ff"/>
+    <rect x="160" y="140" width="120" height="40" fill="#d6f0d0"/>
+    <rect x="160" y="220" width="120" height="40" fill="#d6f0d0"/>
+    <rect x="360" y="140" width="140" height="40" fill="#d6f0d0"/>
+    <rect x="560" y="140" width="140" height="40" fill="#ffe2b8"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="65" y="75">ヘッダ</text>
+    <text x="220" y="68">0th IFD</text><text x="220" y="84" font-size="11">主画像 (1 ページ目)</text>
+    <text x="420" y="68">1th IFD</text><text x="420" y="84" font-size="11">サムネイル・2 ページ目</text>
+    <text x="620" y="75">2th IFD ...</text>
+    <text x="220" y="158">Exif IFD</text><text x="220" y="173" font-size="11">撮影条件</text>
+    <text x="220" y="238">Interoperability</text><text x="220" y="253" font-size="11">互換性の情報</text>
+    <text x="430" y="158">GPS IFD</text><text x="430" y="173" font-size="11">位置情報</text>
+    <text x="630" y="158">SubIFD0, 1, ...</text><text x="630" y="173" font-size="11">DNG の本画像など</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" fill="none">
+    <path d="M110,70 L158,70" marker-end="url(#a)"/>
+    <path d="M280,70 L358,70" marker-end="url(#a)"/>
+    <path d="M480,70 L558,70" marker-end="url(#a)"/>
+  </g>
+  <g stroke="#2f7d2a" stroke-width="1.5" fill="none">
+    <path d="M220,90 L220,138" marker-end="url(#a)"/>
+    <path d="M220,180 L220,218" marker-end="url(#a)"/>
+    <path d="M250,90 C300,110 400,110 428,138" marker-end="url(#a)"/>
+  </g>
+  <path d="M270,90 C340,100 600,100 628,138" stroke="#c46a00" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <g font-size="11">
+    <text x="300" y="44" fill="#555">次の IFD の位置 (IFD の最後の 4 バイト)</text>
+    <text x="228" y="118" fill="#2f7d2a">0x8769</text>
+    <text x="228" y="204" fill="#2f7d2a">0xA005</text>
+    <text x="330" y="126" fill="#2f7d2a">0x8825</text>
+    <text x="520" y="112" fill="#c46a00">0x014A SubIFDs</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="330" y="226">横の矢印: IFD の連鎖 (IO_TIFF の 0th, 1th, 2th, ...)</text>
+    <text x="330" y="246">縦の矢印: タグの値が別の IFD の位置を指す</text>
+    <text x="330" y="266">Exif では 0th が主画像、1th がサムネイル (JPEG)</text>
+  </g>
+</svg>
