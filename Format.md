@@ -318,6 +318,22 @@ Software (305) ASCII (2) 8<IO_TIFF\0>
 
 詳しくは [[設計|Design]] の「既知の制限」にあります。
 
+## 同じ 4 バイト欄が「値」と「値の置き場所」を兼ねる
+
+classic TIFF の IFD エントリでは `型幅 × Count` が 4 以下なら値を欄の先頭から詰める。例として SHORT の `0x1234` が 1 個なら、II の値欄は `34 12 00 00`、MM なら `12 34 00 00`。MM の値欄を丸ごと 32 ビット整数として読むと `0x12340000` になってしまう。SHORT 2 個までは同じ欄に収まり、3 個なら 6 バイトを要するので、欄には配列のオフセットが入る。
+
+さらに、取り出した数値自体が別の IFD を指すタグもある。`all-ii.tif` と `all-mm.tif` の SubIFDs には子 IFD が 2 個ある。配列を探す参照と、配列の各要素から子 IFD を探す参照を一段ずつ追う。
+
+```mermaid
+flowchart TD
+A{"型幅 × Count"} -->|4 以下| B["値欄から直接読む"]
+A -->|5 以上| C["値欄をオフセットとして読む"]
+C --> D["指し先で値を読む"]
+D --> E["SubIFDs なら各値が子 IFD の位置"]
+```
+
+[テストデータ生成コード](https://github.com/yoya/IO_TIFF/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_TIFF/blob/master/tests/run.php)
+
 ## 仕様
 
 - [TIFF Revision 6.0](https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.pdf) (Aldus, 1992 年 6 月 3 日。ITU に置かれた写し)
