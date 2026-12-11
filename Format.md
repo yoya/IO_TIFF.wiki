@@ -182,6 +182,29 @@ IO_TIFF は、ASCII と UNDEFINED をバイト列で、RATIONAL を `[分子, �
 | 0x8769 | ExifIFDPointer | Exif IFD の位置 |
 | 0x8825 | GPSInfoIFDPointer | GPS IFD の位置 |
 
+### タグを役割ごとに読む
+
+タグは数が多く、TIFF 6.0 の基礎タグに加えて、Exif・GeoTIFF・DNG などが独自のタグ群を定義します。まず画像を復元するのに関わるタグと、表示・記述用のタグを分けて読むと、番号だけの一覧になりません。下表は代表的な標準タグと、その値が別のタグに依存する関係です。
+
+| 情報の種類 | タグ | 意味・特別な関係 |
+|---|---|---|
+| IFD の種別 | NewSubfileType (0x00FE), SubfileType (0x00FF) | full-resolution image、縮小画像、ページなど、その IFD が表す画像の役割を示す |
+| 画素の符号化 | BitsPerSample (0x0102), SamplesPerPixel (0x0115), SampleFormat (0x0153) | 各サンプルのビット数、画素あたりの成分数、整数/符号付き/浮動小数点の別。BitsPerSample は成分ごとに複数値を持つ |
+| 色の解釈 | PhotometricInterpretation (0x0106), ColorMap (0x0140), WhitePoint (0x013E), PrimaryChromaticities (0x013F) | サンプル値を白黒・RGB・パレット等に対応付ける。ColorMap はパレット画像で各成分 16 ビット値を並べる |
+| 追加サンプル | ExtraSamples (0x0152) | SamplesPerPixel のうち基本色成分以外が何かを示す。アルファが associated (色に乗算済み) か unassociated (未乗算) かが重要 |
+| 画像データの配置 | StripOffsets (0x0111), RowsPerStrip (0x0116), StripByteCounts (0x0117) | ストリップ単位に分割した圧縮データの位置・行数・長さを対応付ける。各配列の要素同士が同じ strip 番号で対応 |
+| タイル配置 | TileWidth (0x0142), TileLength (0x0143), TileOffsets (0x0144), TileByteCounts (0x0145) | 画像を矩形タイルに分ける場合の寸法とデータ位置。Strip 系と別方式 |
+| 圧縮前の予測 | Predictor (0x013D) | LZW/Deflate 等の前に行う差分予測。1 は無し、2 は水平差分、3 は浮動小数点予測 |
+| 成分の並び | PlanarConfiguration (0x011C) | 1 は画素ごとに全成分、2 は成分ごとに別平面。ストリップ/タイル数とデータ順に影響 |
+| YCbCr | YCbCrSubSampling (0x0212), YCbCrPositioning (0x0213), ReferenceBlackWhite (0x0214) | 色差の間引き率、色差サンプルの位置、符号化レンジを示す。RGB と同じ並びとして扱えない |
+| 表示・ページ | Orientation (0x0112), X/YResolution (0x011A/0x011B), ResolutionUnit (0x0128), PageNumber (0x0129) | 向き、物理解像度、複数ページ中の番号を示す。Orientation は画素配列を回転せず表示時の向きを指定 |
+| 付随メタデータ | ImageDescription (0x010E), Make/Model (0x010F/0x0110), DateTime (0x0132), Artist (0x013B), Copyright (0x8298), ICC Profile (0x8773) | 説明、機器、時刻、権利、色プロファイルなど。画像サンプル本体とは独立した値 |
+| サムネイル・子画像 | SubIFDs (0x014A), ExifIFDPointer (0x8769), GPSInfoIFDPointer (0x8825) | IFD の位置を指すポインタ。タグ値が単なる数値ではなく、ファイル内の別構造への参照になる |
+
+StripOffsets/TileOffsets の値はファイル先頭からのオフセットで、IFD の外にある圧縮データを指します。したがって IFD のタグだけをコピーしても画像は完結せず、指し先のデータを保ち、移動時にはオフセットを更新する必要があります。Exif の Orientation と ExtraSamples のアルファ関連値も、格納画素を書き換えず表示の解釈を変える代表的な情報です。
+
+この表は形式上のタグの意味を示します。IO_TIFF が実際に型付きで解析するタグ・値は [[設計|Design]] の対応範囲を参照してください。未知のタグを「理解して変換できる」ことを意味しません。
+
 圧縮方式 (Compression)
 
 | 値 | 方式 |
