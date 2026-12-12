@@ -19,7 +19,7 @@ IO_TIFF での読み方は [[設計|Design]] と [[利用方|Usage]] にあり�
 
 ## TIFF とは
 
-TIFF (Tagged Image File Format) は、Aldus 社が 1986 年に作った画像の形式です。今の仕様は 1992 年の TIFF 6.0 で、Aldus を買収した Adobe が持っています。
+TIFF (Tagged Image File Format) は、Aldus 社が 1986 年に作った画像の形式です。今の仕様は 1992 年 6 月 3 日付けの TIFF 6.0 で、今は Adobe が管理しています。
 
 - 画像の情報を「タグ」(番号と値の組) の表で持ちます。タグを足せば何でも入れられるので、多くの形式の土台になりました。
 - 印刷・スキャナ・FAX・地図 (GeoTIFF)・医療などで、劣化させずに画像を保存するのに使われます。
@@ -153,7 +153,7 @@ IFD:0th
 | 10 | SRATIONAL | 8 | SLONG 2 つ |
 | 11 | FLOAT | 4 | IEEE の単精度 |
 | 12 | DOUBLE | 8 | IEEE の倍精度 |
-| 13 | IFD | 4 | IFD の位置 (TIFF 6.0 の後、Adobe の技術ノートで追加) |
+| 13 | IFD | 4 | IFD の位置 (TIFF 6.0 の後、PageMaker 6.0 の技術ノートで追加) |
 
 値の大きさは「型の大きさ × 個数」です。これが 4 以下ならエントリの中に入ります。
 IO_TIFF は、ASCII と UNDEFINED をバイト列で、RATIONAL を `[分子, 分母]` で、それ以外を数値の配列で `data` に持ちます ([[設計|Design]] の「IO_TIFF_Tag」)。
@@ -191,7 +191,7 @@ TIFF 6.0 のタグに加えて、Exif・GeoTIFF・DNG がそれぞれ拡張タ�
 | IFD の種別 | NewSubfileType (0x00FE), SubfileType (0x00FF) | full-resolution image、縮小画像、ページなど、その IFD が表す画像の役割を示す |
 | 画素の符号化 | BitsPerSample (0x0102), SamplesPerPixel (0x0115), SampleFormat (0x0153) | 各サンプルのビット数、画素あたりの成分数、整数/符号付き/浮動小数点の別。BitsPerSample は成分ごとに複数値を持つ |
 | 色の解釈 | PhotometricInterpretation (0x0106), ColorMap (0x0140), WhitePoint (0x013E), PrimaryChromaticities (0x013F) | サンプル値を白黒・RGB・パレット等に対応付ける。ColorMap はパレット画像で各成分 16 ビット値を並べる |
-| 追加サンプル | ExtraSamples (0x0152) | SamplesPerPixel のうち基本色成分以外が何かを示す。アルファが associated (色に乗算済み) か unassociated (未乗算) かが重要 |
+| 追加サンプル | ExtraSamples (0x0152) | SamplesPerPixel のうち基本色成分以外が何かを示す。アルファが associated (色に乗算済み) か unassociated (未乗算) かもここで区別する |
 | 画像データの配置 | StripOffsets (0x0111), RowsPerStrip (0x0116), StripByteCounts (0x0117) | ストリップ単位に分割した圧縮データの位置・行数・長さを対応付ける。各配列の要素同士が同じ strip 番号で対応 |
 | タイル配置 | TileWidth (0x0142), TileLength (0x0143), TileOffsets (0x0144), TileByteCounts (0x0145) | 画像を矩形タイルに分ける場合の寸法とデータ位置。Strip 系と別方式 |
 | 圧縮前の予測 | Predictor (0x013D) | LZW/Deflate 等の前に行う差分予測。1 は無し、2 は水平差分、3 は浮動小数点予測 |
@@ -201,7 +201,7 @@ TIFF 6.0 のタグに加えて、Exif・GeoTIFF・DNG がそれぞれ拡張タ�
 | 付随メタデータ | ImageDescription (0x010E), Make/Model (0x010F/0x0110), DateTime (0x0132), Artist (0x013B), Copyright (0x8298), ICC Profile (0x8773) | 説明、機器、時刻、権利、色プロファイルなど。画像サンプル本体とは独立した値 |
 | サムネイル・子画像 | SubIFDs (0x014A), ExifIFDPointer (0x8769), GPSInfoIFDPointer (0x8825) | IFD の位置を指すポインタ。タグ値が単なる数値ではなく、ファイル内の別構造への参照になる |
 
-StripOffsets/TileOffsets の値はファイル先頭からのオフセットで、IFD の外にある圧縮データを指します。したがって IFD のタグだけをコピーしても画像は完結せず、指し先のデータを保ち、移動時にはオフセットを更新する必要があります。Exif の Orientation と ExtraSamples のアルファ関連値も、格納画素を書き換えず表示の解釈を変える代表的な情報です。
+StripOffsets/TileOffsets の値はファイル先頭からのオフセットで、IFD の外にある圧縮データを指します。IFD のタグだけをコピーしても画像は完結しません。指し先のデータも運び、動かしたらオフセットを書き直します。Exif の Orientation と ExtraSamples のアルファ関連値も、格納画素を書き換えず表示の解釈を変える代表的な情報です。
 
 IO_TIFF のタグ値の表現は [[設計|Design]] を参照。
 
@@ -252,8 +252,8 @@ Exif の IFD ではタグの番号の意味が変わります。たとえば同�
 
 ## 画像データの置き方
 
-- **ストリップ**: 画像を何行かずつに分け、StripOffsets と StripByteCounts で各ストリップの位置と大きさを持ちます。
-- **タイル**: 画像を正方形に近いタイルに分け、TileOffsets と TileByteCounts で持ちます。大きな画像の一部だけを読むのに向きます。
+- ストリップ: 画像を何行かずつに分け、StripOffsets と StripByteCounts で各ストリップの位置と大きさを持ちます。
+- タイル: 画像を正方形に近いタイルに分け、TileOffsets と TileByteCounts で持ちます。大きな画像の一部だけを読むのに向きます。
 - 圧縮は、ストリップかタイルごとにかけます。
 - 画素データやタグの値は、IFD の前にも後ろにも置けます。IFD がファイルの最後にあるファイルもよくあります。
 
@@ -262,7 +262,8 @@ Exif の IFD ではタグの番号の意味が変わります。たとえば同�
 | 名前 | 内容 |
 |---|---|
 | TIFF 6.0 (1992) | 今の基本の仕様。型 1〜12、タイル、YCbCr、CMYK など |
-| 技術ノート (Adobe, 1995 ごろ) | IFD 型 (13)、SubIFDs、新しい JPEG (Compression 7) など |
+| PageMaker 6.0 TIFF Technical Notes (Adobe, 1995 年 9 月の草稿) | IFD 型 (13)、SubIFDs、ClipPath、Indexed、ICCLab (Photometric 9)、OPI のタグ |
+| Photoshop TIFF Technical Notes (Adobe, 2002 年 3 月) | JPEG (Compression 7)、Deflate (Compression 8)、JPEGTables、ImageSourceData |
 | BigTIFF | 42 の代わりに 43。位置や個数を 8 バイトにして、4 GiB を超えるファイルを扱う |
 | Exif (JEITA / CIPA) | Exif・GPS・Interoperability の IFD とそのタグ |
 | DNG (Adobe, 2004) | カメラの RAW の形式。SubIFDs に本画像、DNG 独自のタグ |
@@ -271,20 +272,20 @@ BigTIFF のエントリは 20 バイト (タグ 2、型 2、個数 8、値 8) �
 
 ## よくある落とし穴
 
-- **位置の起点**: Exif や JPEG の中の TIFF では、位置は TIFF のヘッダから数えます。JPEG のファイル先頭から数えると合いません。
-- **値の詰め方**: 4 バイトに収まる値は、エントリの値の欄に前から詰めて入れます。SHORT 1 個をビッグエンディアンのファイルで読むとき、4 バイトの LONG として読んで下位を取ると間違えます。
-- **MakerNote**: Exif の MakerNote (0x927C) はメーカー独自のデータで、中にファイル内の位置を持つものがあります。値を別の位置に移すと壊れます (IO_TIFF の `build()` もそうなります。[[設計|Design]] の「既知の制限」)。
-- **奇数の位置**: 仕様では値や IFD を偶数の位置に置くことになっていますが、守っていないファイルもあります。読む側は奇数の位置も受け付けるのが無難です。
-- **古い JPEG (Compression 6)**: 作り方がはっきりしないので、デコードできないファイルがあります。
+- 位置の起点: Exif や JPEG の中の TIFF では、位置は TIFF のヘッダから数えます。JPEG のファイル先頭から数えると合いません。
+- 値の詰め方: 4 バイトに収まる値は、エントリの値の欄に前から詰めて入れます。SHORT 1 個をビッグエンディアンのファイルで読むとき、4 バイトの LONG として読んで下位を取ると間違えます。
+- MakerNote: Exif の MakerNote (0x927C) はメーカー独自のデータで、中にファイル内の位置を持つものがあります。値を別の位置に移すと壊れます (IO_TIFF の `build()` もそうなります。[[設計|Design]] の「既知の制限」)。
+- 奇数の位置: 仕様では値や IFD を偶数の位置に置くことになっていますが、守っていないファイルもあります。読む側は奇数の位置も受け付けるのが無難です。
+- 古い JPEG (Compression 6): 作り方がはっきりしないので、デコードできないファイルがあります。
 
 ## 安全
 
 TIFF は位置をたどって読むので、壊れた・悪意のあるファイルに弱い形式です。libtiff には多くの脆弱性が見つかっています。
 
-- **IFD のループ**: 次の IFD やサブ IFD の位置が、前に読んだ IFD を指すと無限に読み続けます。読んだ位置を覚えて止めます (IO_TIFF は親を指すと例外、連鎖が戻ると止めます)。
-- **位置と大きさ**: 位置 + 型の大きさ × 個数が、ファイルの大きさを超えないことを確かめます。個数が巨大だと、掛け算が桁あふれします。
-- **画像の大きさ**: 幅 × 高さ × 成分 × ビット数と、ストリップの大きさが合うことを確かめます。小さなファイルが巨大な画像に展開されることもあります。
-- **個人情報**: Exif の GPS IFD には撮影場所が入ります。画像を公開する前に消すことがあります (IO_TIFF なら `addIFDRemoveList('GPSInfo')`)。
+- IFD のループ: 次の IFD やサブ IFD の位置が、前に読んだ IFD を指すと無限に読み続けます。読んだ位置を覚えて止めます (IO_TIFF は親を指すと例外、連鎖が戻ると止めます)。
+- 位置と大きさ: 位置 + 型の大きさ × 個数が、ファイルの大きさを超えないことを確かめます。個数が巨大だと、掛け算が桁あふれします。
+- 画像の大きさ: 幅 × 高さ × 成分 × ビット数と、ストリップの大きさが合うことを確かめます。小さなファイルが巨大な画像に展開されることもあります。
+- 個人情報: Exif の GPS IFD には撮影場所が入ります。画像を公開する前に消すことがあります (IO_TIFF なら `addIFDRemoveList('GPSInfo')`)。
 
 ## 道具
 
@@ -320,9 +321,9 @@ Software (305) ASCII (2) 8<IO_TIFF\0>
 
 ## 同じ 4 バイト欄が「値」と「値の置き場所」を兼ねる
 
-classic TIFF の IFD エントリでは `型幅 × Count` が 4 以下なら値を欄の先頭から詰める。例として SHORT の `0x1234` が 1 個なら、II の値欄は `34 12 00 00`、MM なら `12 34 00 00`。MM の値欄を丸ごと 32 ビット整数として読むと `0x12340000` になってしまう。SHORT 2 個までは同じ欄に収まり、3 個なら 6 バイトを要するので、欄には配列のオフセットが入る。
+classic TIFF の IFD エントリでは、`型の大きさ × Count` が 4 以下なら値を欄の先頭から詰めます。SHORT の `0x1234` が 1 個なら、II の値欄は `34 12 00 00`、MM なら `12 34 00 00` です。MM の値欄を丸ごと 32 ビット整数として読むと `0x12340000` になります。SHORT は 2 個まで欄に収まり、3 個なら 6 バイト要るので、欄には配列のオフセットが入ります。
 
-さらに、取り出した数値自体が別の IFD を指すタグもある。`all-ii.tif` と `all-mm.tif` の SubIFDs には子 IFD が 2 個ある。配列を探す参照と、配列の各要素から子 IFD を探す参照を一段ずつ追う。
+取り出した数値そのものが別の IFD を指すタグもあります。`all-ii.tif` と `all-mm.tif` の SubIFDs には子 IFD が 2 個あります。配列の位置をたどり、次に配列の各要素から子 IFD をたどります。
 
 ```mermaid
 flowchart TD
