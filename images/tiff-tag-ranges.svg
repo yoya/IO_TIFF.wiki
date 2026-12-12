@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360" font-family="sans-serif" font-size="12">
+  <rect width="780" height="360" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">タグ番号の空間 (16 ビット) と、誰が決めた番号か</text>
+  <g stroke="#333">
+    <rect x="20" y="50" width="250" height="40" fill="#cfe3ff"/>
+    <rect x="270" y="50" width="490" height="40" fill="#ffe2e2"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="145" y="68">0〜32767 (0x0000〜0x7FFF)</text><text x="145" y="83" font-size="11">仕様が割り当てる番号</text>
+    <text x="515" y="68">32768〜65535 (0x8000〜0xFFFF)</text><text x="515" y="83" font-size="11">private タグ。管理者 (当初 Aldus) に登録して使う</text>
+  </g>
+  <g font-size="12" fill="#222">
+    <text x="20" y="122" font-weight="bold">0〜32767 の中身</text>
+    <rect x="20" y="130" width="360" height="26" fill="#eef5ff" stroke="#333"/><text x="28" y="148">254〜532 (0x00FE〜0x0214): TIFF 6.0 の Baseline と Extension</text>
+    <rect x="20" y="160" width="360" height="26" fill="#eef5ff" stroke="#333"/><text x="28" y="178">330, 343〜347, 351: Adobe の技術ノート (SubIFDs ほか)</text>
+    <rect x="20" y="190" width="360" height="26" fill="#eef5ff" stroke="#333"/><text x="28" y="208">400〜435, 559: TIFF/FX (libtiff の tiff.h)</text>
+    <rect x="20" y="220" width="360" height="26" fill="#eef5ff" stroke="#333"/><text x="28" y="238">700: XMP パケット</text>
+    <rect x="20" y="250" width="360" height="26" fill="#f4f4f4" stroke="#333"/><text x="28" y="268">GPS IFD の 0〜31、Interoperability IFD の 1</text>
+    <text x="28" y="292" font-size="11" fill="#555">(別の IFD の中なので、0th IFD の番号とは別の空間)</text>
+
+    <text x="400" y="122" font-weight="bold">32768〜65535 の主な割り当て</text>
+    <rect x="400" y="130" width="360" height="26" fill="#fff0f0" stroke="#333"/><text x="408" y="148">32781: ImageID (OPI)、33432: Copyright</text>
+    <rect x="400" y="160" width="360" height="26" fill="#fff0f0" stroke="#333"/><text x="408" y="178">33434〜42240: Exif IFD のタグ、34665 / 34853 / 40965</text>
+    <rect x="400" y="190" width="360" height="26" fill="#fff0f0" stroke="#333"/><text x="408" y="208">34377: Photoshop、34675: ICC プロファイル</text>
+    <rect x="400" y="220" width="360" height="26" fill="#fff0f0" stroke="#333"/><text x="408" y="238">37724: ImageSourceData (Photoshop のレイヤ)</text>
+    <rect x="400" y="250" width="360" height="26" fill="#fff0f0" stroke="#333"/><text x="408" y="268">50706 (0xC612) から: DNG のタグ</text>
+  </g>
+  <rect x="20" y="306" width="740" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="28" y="324" fill="#222">65536 以上: libtiff の「pseudo tag」。ファイルには書かれない (16 ビットに入らない) 番号で、</text>
+  <text x="28" y="340" fill="#222">FaxMode (65536)、JPEGQuality (65537) などコーデックの設定に使う</text>
+</svg>
