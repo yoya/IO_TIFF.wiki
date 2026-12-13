@@ -32,7 +32,7 @@ Composer を使わない場合は、IO_TIFF と IO_Bit のディレクトリを 
   - IFD の連鎖 (0th, 1th, 2th, ... 複数ページ)
   - Exif・GPS・Interoperability の IFD (0x8769, 0x8825, 0xA005)
   - SubIFDs (0x014A) の IFD と、その後に連なる IFD
-- TIFF 6.0 の型 (BYTE〜DOUBLE) と IFD 型を値に直す。バイトオーダーは MM (ビッグエンディアン) と II (リトルエンディアン)
+- TIFF 6.0 の型 (BYTE〜DOUBLE) と IFD 型を値に直す。Exif 3.0 の UTF-8 (129) はバイト列のまま扱う。バイトオーダーは MM (ビッグエンディアン) と II (リトルエンディアン)
 - タグ名の表 (TIFF・Exif・GPS)
 - 構造のダンプ (`sample/tiffdump.php`)。要素の多い値の省略、16 進ダンプ、どの IFD にも属さない隙間の表示
 - 書き出し (`build()`): 値の書き換え、IFD の削除、画像データ (ストリップ、タイル、JPEG サムネイル) と DNG のカメラプロファイルの引き継ぎ

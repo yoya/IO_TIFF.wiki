@@ -42,7 +42,7 @@
 
 | プロパティ | 内容 |
 |---|---|
-| `type` | 型の番号 (1〜13) |
+| `type` | 型の番号 (1〜13、129) |
 | `count` | 個数 |
 | `offset` | 値の位置 (TIFF ヘッダから)、または IFD へのポインタ。無ければ `null` |
 | `data` | 値 ([設計](https://github.com/yoya/IO_TIFF/wiki/Design) の「IO_TIFF_Tag」) |
@@ -51,7 +51,7 @@
 |---|---|
 | `IO_TIFF_Tag::getTagName($id)` | タグ名。表に無ければ `(Unknown)` |
 | `IO_TIFF_Tag::getTagNameTable()` | タグ番号 → タグ名 |
-| `IO_TIFF_Tag::getTypeNameTable()` | 型の番号 → 型名 (`BYTE` 〜 `IFD`) |
+| `IO_TIFF_Tag::getTypeNameTable()` | 型の番号 → 型名 (`BYTE` 〜 `IFD`、`UTF-8`) |
 | `IO_TIFF_Tag::getElementSizeTable()` | 型の番号 → 1 個のバイト数 |
 | `IO_TIFF_Tag::getDataSize($type, $count)` | 値のバイト数。知らない型は例外 |
 | `IO_TIFF_Tag::Factory($tagType, $tagCount, $tagOffset, $tagData, $byteOrder)` | タグを作る。`$tagData` (値のバイト列) を `data` に直す |

@@ -53,14 +53,14 @@ IO_Exif の `IO_Exif_IFD` / `IO_Exif_Tag` / `IO_Exif_Bit` とほぼ同じコー�
 
 | プロパティ | 内容 |
 |---|---|
-| `type` | 型の番号 (1〜13) |
+| `type` | 型の番号 (1〜13、129) |
 | `count` | 個数 |
 | `offset` | 値が 4 バイトを超えるときの値の位置。0x8769 / 0x8825 / 0xA005 では指す先の IFD の位置。それ以外は `null` |
 | `data` | 値。0x8769 / 0x8825 / 0xA005 では `null` |
 
 | 型 | `data` |
 |---|---|
-| ASCII (2), UNDEFINED (7) | バイト列のまま。ASCII は末尾の NUL を含む |
+| ASCII (2), UNDEFINED (7), UTF-8 (129) | バイト列のまま。ASCII と UTF-8 は末尾の NUL を含む。UTF-8 の文字コードは確かめず、変換もしない |
 | RATIONAL (5), SRATIONAL (10) | `[分子, 分母]` の配列 |
 | IFD (13) | IFD の位置 (LONG として読む) の配列 |
 | それ以外 (BYTE, SHORT, LONG, SBYTE, SSHORT, SLONG, FLOAT, DOUBLE) | 数値の配列 (個数が 1 でも配列) |
@@ -112,7 +112,7 @@ ASCII と UNDEFINED はバイト列をそのまま出し (NUL や制御文字も
 # 既知の制限
 
 - IFD 型のタグが指す IFD は (SubIFDs 以外は) 読まない。
-- 型は TIFF 6.0 の 1〜12 と IFD (13)。それ以外の型があると例外になり、全体を読めない。
+- 型は TIFF 6.0 の 1〜12、IFD (13)、Exif 3.0 の UTF-8 (129)。UTF-8 は終端の NUL を含むバイト列のまま読み書きし、文字コードの検証や変換はしない。それ以外の型があると例外になり、全体を読めない。
 - タグ名の表は TIFF・Exif・GPS で 1 つなので、Interoperability の IFD のタグ (0x0001, 0x0002) には GPS の名前 (`GPSLatitudeRef` など) が付く。
 - `build()` は元のバイト列をそのまま再現するのではなく、配置を詰め直す (隙間は無くなり、オフセットは変わる)。
   - MakerNote などはバイト列のまま別の位置へ移るので、ファイル先頭からのオフセットを中に持つものは、中のオフセットが合わなくなる。
